@@ -1,0 +1,18 @@
+[
+  {
+    "patient_id": "1",
+    "name": "John Doe",
+    "age": 30,
+    "gender": "Male",
+    "address": "123 Main St",
+    "phone": "555-1234"
+  },
+  {
+    "patient_id": "2",
+    "name": "Jane Smith",
+    "age": 25,
+    "gender": "Female",
+    "address": "456 Oak Ave",
+    "phone": "555-5678"
+  }
+]

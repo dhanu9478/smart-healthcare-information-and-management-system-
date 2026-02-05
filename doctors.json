@@ -1,0 +1,10 @@
+[
+  {
+    "doctor_id": "1",
+    "name": "Dr. Alice Johnson"
+  },
+  {
+    "doctor_id": "2",
+    "name": "Dr. Bob Lee"
+  }
+]

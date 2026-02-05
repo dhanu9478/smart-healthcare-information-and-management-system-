@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>View Doctors</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      #searchInput {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+    </style>
+    <script>
+      let doctorsData = [];
+
+      async function loadDoctors() {
+        const response = await fetch("doctors.json");
+        doctorsData = await response.json();
+        displayDoctors(doctorsData);
+      }
+
+      function displayDoctors(doctors) {
+        const container = document.getElementById("doctors-container");
+        container.innerHTML = "";
+        doctors.forEach((doctor) => {
+          const card = document.createElement("div");
+          card.className = "doctor-card";
+          card.innerHTML = `
+                    <div class="doctor-header">Doctor ID: ${doctor.doctor_id} - ${doctor.name}</div>
+                `;
+          container.appendChild(card);
+        });
+      }
+
+      function searchDoctors() {
+        const query = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const filtered = doctorsData.filter(
+          (d) =>
+            d.name.toLowerCase().includes(query) ||
+            d.doctor_id.toString().includes(query)
+        );
+        displayDoctors(filtered);
+      }
+
+      window.onload = loadDoctors;
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Doctor Records</h2>
+      <input
+        type="text"
+        id="searchInput"
+        oninput="searchDoctors()"
+        placeholder="Search by name or ID..."
+      />
+      <div id="doctors-container"></div>
+    </div>
+  </body>
+</html>

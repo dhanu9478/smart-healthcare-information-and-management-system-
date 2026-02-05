@@ -1,0 +1,18 @@
+[
+  {
+    "appointment_id": "1",
+    "patient_name": "John Doe",
+    "doctor_name": "Dr. Alice Johnson",
+    "appointment_date": "2025-05-10 10:00",
+    "status": "Confirmed",
+    "notes": "Follow-up visit"
+  },
+  {
+    "appointment_id": "2",
+    "patient_name": "Jane Smith",
+    "doctor_name": "Dr. Bob Lee",
+    "appointment_date": "2025-05-11 14:30",
+    "status": "Pending",
+    "notes": "Initial consultation"
+  }
+]

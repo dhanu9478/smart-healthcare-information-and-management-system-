@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>View Patients</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      #searchInput {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+    </style>
+    <script>
+      let patientsData = [];
+
+      async function loadPatients() {
+        const response = await fetch("patients.json");
+        patientsData = await response.json();
+        displayPatients(patientsData);
+      }
+
+      function displayPatients(patients) {
+        const container = document.getElementById("patients-container");
+        container.innerHTML = "";
+        patients.forEach((patient) => {
+          const card = document.createElement("div");
+          card.className = "patient-card";
+          card.innerHTML = `
+                    <div class="patient-header">Patient ID: ${patient.patient_id} - ${patient.name}</div>
+                    <div class="patient-info"><strong>Age:</strong> ${patient.age}</div>
+                    <div class="patient-info"><strong>Gender:</strong> ${patient.gender}</div>
+                    <div class="patient-info"><strong>Address:</strong> ${patient.address}</div>
+                    <div class="patient-info"><strong>Phone:</strong> ${patient.phone}</div>
+                `;
+          container.appendChild(card);
+        });
+      }
+
+      function searchPatients() {
+        const query = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const filtered = patientsData.filter(
+          (p) =>
+            p.name.toLowerCase().includes(query) ||
+            p.patient_id.toString().includes(query)
+        );
+        displayPatients(filtered);
+      }
+
+      window.onload = loadPatients;
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Patient Records</h2>
+      <input
+        type="text"
+        id="searchInput"
+        oninput="searchPatients()"
+        placeholder="Search by name or ID..."
+      />
+      <div id="patients-container"></div>
+    </div>
+  </body>
+</html>

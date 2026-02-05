@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      .dashboard-container {
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 10px;
+      }
+      h2 {
+        text-align: center;
+      }
+      .chart-container {
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <h2>Hospital Dashboard</h2>
+      <div class="chart-container">
+        <canvas id="patientsChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <canvas id="doctorsChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <canvas id="appointmentsChart"></canvas>
+      </div>
+    </div>
+
+    <script>
+      async function loadData() {
+        const patientsResponse = await fetch("patients.json");
+        const patients = await patientsResponse.json();
+
+        const doctorsResponse = await fetch("doctors.json");
+        const doctors = await doctorsResponse.json();
+
+        const appointmentsResponse = await fetch("appointments.json");
+        const appointments = await appointmentsResponse.json();
+
+        return { patients, doctors, appointments };
+      }
+
+      function createPatientsChart(patients) {
+        const ctx = document.getElementById("patientsChart").getContext("2d");
+        const genders = { Male: 0, Female: 0, Other: 0 };
+        patients.forEach((p) => {
+          if (genders[p.gender]) {
+            genders[p.gender]++;
+          } else {
+            genders.Other++;
+          }
+        });
+
+        new Chart(ctx, {
+          type: "doughnut",
+          data: {
+            labels: Object.keys(genders),
+            datasets: [
+              {
+                label: "Patients by Gender",
+                data: Object.values(genders),
+                backgroundColor: ["#36A2EB", "#FF6384", "#FFCE56"],
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { position: "bottom" },
+            },
+          },
+        });
+      }
+
+      function createDoctorsChart(doctors) {
+        const ctx = document.getElementById("doctorsChart").getContext("2d");
+        const specialties = {};
+        doctors.forEach((d) => {
+          specialties[d.specialty] = (specialties[d.specialty] || 0) + 1;
+        });
+
+        new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: Object.keys(specialties),
+            datasets: [
+              {
+                label: "Doctors by Specialty",
+                data: Object.values(specialties),
+                backgroundColor: "#4BC0C0",
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: { beginAtZero: true },
+            },
+          },
+        });
+      }
+
+      function createAppointmentsChart(appointments) {
+        const ctx = document
+          .getElementById("appointmentsChart")
+          .getContext("2d");
+        const statusCounts = { Scheduled: 0, Completed: 0, Cancelled: 0 };
+        appointments.forEach((a) => {
+          if (statusCounts[a.status]) {
+            statusCounts[a.status]++;
+          } else {
+            statusCounts.Cancelled++;
+          }
+        });
+
+        new Chart(ctx, {
+          type: "pie",
+          data: {
+            labels: Object.keys(statusCounts),
+            datasets: [
+              {
+                label: "Appointments by Status",
+                data: Object.values(statusCounts),
+                backgroundColor: ["#FF6384", "#36A2EB", "#FFCE56"],
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { position: "bottom" },
+            },
+          },
+        });
+      }
+
+      async function initDashboard() {
+        const { patients, doctors, appointments } = await loadData();
+        createPatientsChart(patients);
+        createDoctorsChart(doctors);
+        createAppointmentsChart(appointments);
+      }
+
+      window.onload = initDashboard;
+    </script>
+  </body>
+</html>

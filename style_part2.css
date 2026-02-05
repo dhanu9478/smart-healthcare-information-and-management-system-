@@ -1,0 +1,324 @@
+/* Footer styles */
+.footer {
+  background-color: #003366;
+  color: #fff;
+  padding: 2rem 0;
+  margin-top: auto;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease;
+}
+
+.footer:hover {
+  background-color: #002244;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.footer-info,
+.footer-contact {
+  font-size: 1rem;
+  color: #ccc;
+  transition: color 0.3s ease;
+}
+
+.footer-contact {
+  text-align: right;
+}
+
+.footer-info:hover,
+.footer-contact:hover {
+  color: #00aaff;
+}
+
+/* Typography improvements */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  color: #003366;
+  margin-bottom: 1rem;
+  transition: color 0.3s ease;
+}
+
+h1:hover,
+h2:hover,
+h3:hover,
+h4:hover,
+h5:hover,
+h6:hover {
+  color: #00aaff;
+}
+
+p {
+  color: #444;
+  margin-bottom: 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  transition: color 0.3s ease;
+}
+
+p:hover {
+  color: #0055cc;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #0073e6, #00aaff);
+  color: #fff;
+  padding: 1rem 3rem;
+  border-radius: 50px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 8px 20px rgba(0, 170, 255, 0.6);
+  transition: background 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Button ripple effect */
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  height: 300%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.4) 10%,
+    transparent 10.01%
+  );
+  background-size: 50% 50%;
+  background-repeat: no-repeat;
+  background-position: center;
+  transform: translate(-50%, -50%) scale(0);
+  border-radius: 50%;
+  transition: transform 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #005bb5, #0073e6);
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(0, 91, 181, 0.8);
+}
+
+.btn-primary:hover::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Utility classes */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Animations */
+@keyframes floatUpDown {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes floatUpDownSlow {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Hero section */
+.hero {
+  background: url("/hospital_background.jpg") no-repeat center center/cover;
+  color: #fff;
+  padding: 8rem 0 6rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5);
+  border-radius: 20px;
+  margin: 2rem 0;
+  transition: background 0.5s ease;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.hero-text {
+  text-align: left;
+  max-width: 600px;
+}
+
+.hero-text h1 {
+  font-size: 3.75rem;
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+  animation: fadeInDown 1.2s ease forwards;
+  animation-name: floatUpDown;
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.hero-text p {
+  font-size: 1.5rem;
+  margin-bottom: 2.5rem;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+  animation: fadeInUp 1.2s ease forwards;
+  animation-delay: 0.6s;
+  animation-name: floatUpDownSlow;
+  animation-duration: 6s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.hero-image img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+  animation: fadeInRight 1.5s ease forwards;
+}
+
+@keyframes fadeInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Testimonial section */
+.testimonial {
+  background-color: #f0f4f8;
+  padding: 4rem 0;
+  margin-top: 4rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  font-style: italic;
+  color: #555;
+  transition: box-shadow 0.3s ease;
+}
+
+.testimonial:hover {
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15);
+}
+
+.testimonial blockquote {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.testimonial footer {
+  margin-top: 1rem;
+  font-weight: 700;
+  color: #2980b9;
+}
+
+/* Large form inputs & selects to match Register New Patient visual */
+.form-card input[type="text"],
+.form-card input[type="email"],
+.form-card input[type="number"],
+.form-card input[type="date"],
+.form-card input[type="datetime-local"],
+.form-card input[type="tel"],
+.form-card select,
+.form-card textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #e6e6e6;
+  background-color: #fafafa;
+  color: #333;
+  font-size: 1.6rem; /* bigger text for readability */
+  line-height: 1.2;
+  box-shadow: none;
+}
+
+.form-card input::placeholder,
+.form-card textarea::placeholder,
+.form-card select option[disabled] {
+  color: #bdbdbd;
+  font-size: 1.4rem;
+}
+
+.form-card select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Make select arrow more visible and easier to tap */
+.form-card select {
+  background-image: linear-gradient(45deg, transparent 50%, #333 50%),
+    linear-gradient(135deg, #333 50%, transparent 50%);
+  background-position: calc(100% - 20px) calc(1em + 2px),
+    calc(100% - 15px) calc(1em + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* Larger label sizes */
+.form-card label {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Slightly tighter layout mode for inventory forms */
+.form-card input[type="number"]::-webkit-inner-spin-button,
+.form-card input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .form-card input[type="text"],
+  .form-card input[type="email"],
+  .form-card input[type="number"],
+  .form-card select,
+  .form-card textarea {
+    font-size: 1.25rem;
+    padding: 10px 12px;
+  }
+  .form-card label {
+    font-size: 1.05rem;
+  }
+}

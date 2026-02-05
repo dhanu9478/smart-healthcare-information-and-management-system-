@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>View Appointments</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      async function loadAppointments() {
+        const response = await fetch("appointments.json");
+        const appointments = await response.json();
+        const container = document.getElementById("appointments-container");
+        appointments.forEach((appointment) => {
+          const card = document.createElement("div");
+          card.className = "appointment-card";
+          card.innerHTML = `
+                    <div class="appointment-header">Appointment ID: ${appointment.appointment_id}</div>
+                    <div class="appointment-info"><strong>Patient:</strong> ${appointment.patient_name}</div>
+                    <div class="appointment-info"><strong>Doctor:</strong> ${appointment.doctor_name}</div>
+                    <div class="appointment-info"><strong>Date & Time:</strong> ${appointment.appointment_date}</div>
+                    <div class="appointment-info"><strong>Status:</strong> ${appointment.status}</div>
+                    <div class="appointment-info"><strong>Notes:</strong> ${appointment.notes}</div>
+                `;
+          container.appendChild(card);
+        });
+      }
+      window.onload = loadAppointments;
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Appointment Records</h2>
+      <div id="appointments-container"></div>
+    </div>
+  </body>
+</html>
